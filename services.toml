@@ -1,0 +1,302 @@
+# Declarative service catalog for Homelab Command.
+# Edit this file directly, or use the Catalog page in the dashboard.
+# The dashboard shows drift: declared services that are missing, and detected apps that are not declared here.
+
+version = 1
+
+[[services]]
+id = "bookorbit"
+name = "Stellar Library (BookOrbit)"
+url = "http://borant.tailb84042.ts.net:3000"
+host = "borant"
+port = 3000
+category = "books"
+container = "bookorbit-app"
+owner = "kyle"
+tags = ["reading"]
+notes = "Uses bookorbit-db (pgvector:pg18) on the same host."
+
+[[services]]
+id = "carl-https"
+name = "Carina Cluster HTTPS"
+url = "https://carl.tailb84042.ts.net"
+host = "carl"
+port = 443
+category = "infra"
+owner = "kyle"
+tags = ["infra"]
+
+[[services]]
+id = "carl-nfs"
+name = "Carina Storage (NFS)"
+host = "carl"
+port = 2049
+category = "storage"
+owner = "kyle"
+tags = ["infra", "storage"]
+
+[[services]]
+id = "carl-spice"
+name = "Carina Console (SPICE Proxy)"
+host = "carl"
+port = 3128
+category = "hypervisor"
+owner = "kyle"
+tags = ["infra"]
+notes = "Proxmox SPICE console proxy."
+
+[[services]]
+id = "flaresolverr"
+name = "Flare Relay (FlareSolverr)"
+url = "http://odette.tailb84042.ts.net:8191"
+host = "odette"
+port = 8191
+category = "tools"
+container = "flaresolverr"
+owner = "kyle"
+tags = ["media", "tools"]
+notes = "Compose stack at /home/kyle/flaresolverr/compose.yml on Odette. Prowlarr indexer proxy for Cloudflare-protected sites."
+
+[[services]]
+id = "freshrss"
+name = "Cosmic Feed (FreshRSS)"
+url = "http://odette.tailb84042.ts.net:42725"
+host = "odette"
+port = 42725
+category = "rss"
+container = "freshrss_freshrss_1"
+owner = "kyle"
+tags = ["reading"]
+
+[[services]]
+id = "gitea"
+name = "Hubble Forge (Gitea)"
+url = "http://odette.tailb84042.ts.net:42033"
+host = "odette"
+port = 42033
+category = "git"
+container = "gitea_server_1"
+owner = "kyle"
+criticality = "high"
+tags = ["dev", "git"]
+notes = "Uses gitea_db_1 (postgres:16) on the same host."
+
+[[services]]
+id = "gitea-ssh"
+name = "Hubble Forge SSH (Gitea SSH)"
+host = "odette"
+port = 46073
+category = "git"
+container = "gitea_server_1"
+owner = "kyle"
+tags = ["dev", "git"]
+notes = "Gitea SSH clone port."
+
+[[services]]
+id = "gitea-mirror"
+name = "Mirror Nebula (Gitea Mirror)"
+url = "http://odette.tailb84042.ts.net:42801"
+host = "odette"
+port = 42801
+category = "git"
+container = "gitea-mirror_gitea-mirror_1"
+owner = "kyle"
+tags = ["dev", "git"]
+
+[[services]]
+id = "holyarrs"
+name = "Starlight Cinema \u00b7 Odette (HolyArrs)"
+url = "http://odette.tailb84042.ts.net:6262"
+host = "odette"
+port = 6262
+category = "media"
+container = "holyarrs"
+owner = "kyle"
+criticality = "high"
+tags = ["media"]
+notes = "Compose stack at /home/kyle/holyarrs/compose.yml on Odette. Media and downloads come from Carl NFS at /mnt/media-store (container /data)."
+
+[[services]]
+id = "jellyfin"
+name = "Starlight Cinema \u00b7 Odette (Jellyfin)"
+url = "http://odette.tailb84042.ts.net:8096"
+host = "odette"
+port = 8096
+category = "media"
+container = "jellyfin"
+owner = "kyle"
+criticality = "high"
+tags = ["media"]
+notes = "Compose stack at /home/kyle/jellyfin/compose.yml on Odette. Media comes from Carl NFS at /mnt/media-store (container /data), libraries /data/media/{movies,tv,music}. Use it as the media server for HolyArrs apps."
+
+[[services]]
+id = "homarr"
+name = "Star Chart (Homarr)"
+url = "http://borant.tailb84042.ts.net:45159"
+host = "borant"
+port = 45159
+category = "dashboard"
+container = "homarr_homarr_1"
+owner = "kyle"
+tags = ["web", "dashboard"]
+
+[[services]]
+id = "librespeed"
+name = "Warp Speed (LibreSpeed)"
+url = "http://odette.tailb84042.ts.net:34785"
+host = "odette"
+port = 34785
+category = "network"
+container = "librespeed_speedtest_1"
+owner = "kyle"
+tags = ["network", "tools"]
+
+[[services]]
+id = "networking-toolbox"
+name = "Signal Lab (Networking Toolbox)"
+url = "http://odette.tailb84042.ts.net:45389"
+host = "odette"
+port = 45389
+category = "tools"
+container = "networking-toolbox_networking-toolbox_1"
+owner = "kyle"
+tags = ["network", "tools"]
+
+[[services]]
+id = "octoprint"
+name = "Orbital Forge (OctoPrint)"
+url = "http://borant.tailb84042.ts.net:43183"
+host = "borant"
+port = 43183
+category = "3d-printing"
+container = "octoprint_octoprint_1"
+owner = "kyle"
+tags = ["printer"]
+
+[[services]]
+id = "pi-alert"
+name = "Pulsar Watch (Pi.Alert)"
+url = "http://odette.tailb84042.ts.net:35193"
+host = "odette"
+port = 35193
+category = "monitoring"
+container = "pi-alert_pi-alert_1"
+owner = "kyle"
+tags = ["network", "monitoring"]
+
+[[services]]
+id = "proxmox-carl"
+name = "Carina Cluster (Proxmox VE)"
+url = "https://carl.tailb84042.ts.net:8006"
+host = "carl"
+port = 8006
+category = "hypervisor"
+owner = "kyle"
+criticality = "high"
+tags = ["infra"]
+notes = "Hosts VM 100 homeassistant."
+
+[[services]]
+id = "prowlarr"
+name = "Deep Space Index (Prowlarr)"
+url = "http://odette.tailb84042.ts.net:9696"
+host = "odette"
+port = 9696
+category = "media"
+container = "prowlarr"
+owner = "kyle"
+tags = ["media", "indexer"]
+notes = "Compose stack at /home/kyle/prowlarr/compose.yml on Odette. Linked to HolyArrs (bridge 1). Add indexers in Prowlarr to sync them to HolyArrs."
+
+[[services]]
+id = "qbittorrent"
+name = "Starlight Downloader (qBittorrent)"
+url = "http://odette.tailb84042.ts.net:8080"
+host = "odette"
+port = 8080
+category = "media"
+container = "qbittorrent"
+owner = "kyle"
+criticality = "high"
+tags = ["media", "downloads"]
+notes = "Compose stack at /home/kyle/qbittorrent/compose.yml on Odette. Saves to /data/downloads on Carl NFS. WebUI login is in /home/kyle/qbittorrent/webui-credentials.txt on Odette."
+
+[[services]]
+id = "qbittorrent-torrent"
+name = "Starlight Downloader Peers (qBittorrent)"
+host = "odette"
+port = 6881
+category = "media"
+container = "qbittorrent"
+owner = "kyle"
+tags = ["media", "downloads"]
+notes = "BitTorrent peer port (TCP and UDP)."
+
+[[services]]
+id = "roman-command"
+name = "Roman Campaign (Homelab Command)"
+url = "https://mordecai.tailb84042.ts.net/roman"
+host = "mordecai"
+category = "astronomy"
+owner = "kyle"
+tags = ["space", "roman"]
+notes = "Mission clock, arXiv feed, telemetry deck, and quest log. Runs inside Homelab Command on mordecai. Local URL: http://127.0.0.1:8787/roman."
+
+[[services]]
+id = "romarr"
+name = "Retrograde Archive (Romarr)"
+url = "http://borant.tailb84042.ts.net:40501"
+host = "borant"
+port = 40501
+category = "media"
+container = "romarr_romarr_1"
+owner = "kyle"
+tags = ["media"]
+
+[[services]]
+id = "vaultwarden"
+name = "Event Horizon Vault (Vaultwarden)"
+url = "http://odette.tailb84042.ts.net:43015"
+host = "odette"
+port = 43015
+category = "passwords"
+container = "vaultwarden_vaultwarden_1"
+owner = "kyle"
+criticality = "high"
+tags = ["security"]
+
+[[services]]
+id = "zoraxy-admin"
+name = "Event Horizon Control (Zoraxy Admin)"
+url = "http://odette.tailb84042.ts.net:44091"
+host = "odette"
+port = 44091
+category = "proxy"
+container = "zoraxy_zoraxy_1"
+owner = "kyle"
+tags = ["web", "proxy"]
+
+[[services]]
+id = "zoraxy-http"
+name = "Event Horizon Gateway (Zoraxy HTTP)"
+url = "http://odette.tailb84042.ts.net"
+host = "odette"
+port = 80
+category = "proxy"
+container = "zoraxy_zoraxy_1"
+owner = "kyle"
+criticality = "high"
+tags = ["web", "proxy"]
+notes = "Reverse proxy. Homepage and entry point for other Odette apps."
+
+[[services]]
+id = "zoraxy-https"
+name = "Event Horizon Gateway (Zoraxy HTTPS)"
+url = "https://odette.tailb84042.ts.net"
+host = "odette"
+port = 443
+category = "proxy"
+container = "zoraxy_zoraxy_1"
+owner = "kyle"
+criticality = "high"
+tags = ["web", "proxy"]

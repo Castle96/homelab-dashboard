@@ -1,0 +1,14 @@
+[Unit]
+Description=Homelab Command Dashboard (Tailnet + Podman + File Push)
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/kyle/Projects/homelab-dashboard
+ExecStart=/usr/bin/python3 /home/kyle/Projects/homelab-dashboard/server.py --host 127.0.0.1 --port 8787
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

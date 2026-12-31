@@ -1,0 +1,85 @@
+/* Homelab Command — shared Observatory theme (space + astrophysics)
+   One source of truth for colors, fonts, spacing, and base surface. */
+
+:root {
+  /* Deep-space surfaces */
+  --bg: #070b14;
+  --bg-elevated: #0d1422;
+  --bg-card: #101a2b;
+  --bg-hover: #16233a;
+  --border: #1e2c44;
+  --border-strong: #2e4162;
+
+  /* Star-light text */
+  --text: #e8effa;
+  --text-muted: #93a6c4;
+  --text-dim: #647896;
+
+  /* Observatory accents */
+  --accent: #f5a623;
+  --accent-soft: rgba(245, 166, 35, 0.14);
+  --gold-soft: rgba(245, 166, 35, 0.2);
+  --blue: #63d2ff;
+  --blue-soft: rgba(99, 210, 255, 0.14);
+
+  /* Status colors */
+  --green: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --red: #fb7185;
+  --red-soft: rgba(251, 113, 133, 0.14);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.14);
+
+  /* Type */
+  --display: "Rajdhani", "Bungee", "Bahnschrift", "Segoe UI", system-ui, sans-serif;
+  --sans: "Rajdhani", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
+  --mono: "Share Tech Mono", ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Shape */
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  /* Aliases kept for the Roman page stylesheet */
+  --panel: rgba(13, 20, 34, 0.94);
+  --line: var(--border);
+  --line-soft: #142038;
+  --dim: var(--text-dim);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(232, 239, 250, 0.55), transparent 60%),
+    radial-gradient(1px 1px at 28% 62%, rgba(232, 239, 250, 0.35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 46% 28%, rgba(99, 210, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 63% 78%, rgba(232, 239, 250, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 78% 22%, rgba(245, 166, 35, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 90% 66%, rgba(232, 239, 250, 0.35), transparent 60%),
+    radial-gradient(ellipse at 18% -10%, rgba(46, 65, 120, 0.28), transparent 55%),
+    radial-gradient(ellipse at 92% 8%, rgba(120, 74, 20, 0.16), transparent 50%);
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+::selection { background: var(--accent); color: #0b0f14; }
+
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+code, pre, .mono { font-family: var(--mono); }
+
+h1, h2, h3, .brand-title, .page-title, .section-head h2, .app-title {
+  font-family: var(--display);
+  letter-spacing: 0.01em;
+}
